@@ -1,0 +1,90 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+}
+
+body {
+    background-color: #f7f7f7;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título */
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Formulario */
+form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Inputs de texto */
+input[type="text"] {
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Input de archivo */
+input[type="file"] {
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+/* Botón Registrar Plato */
+button {
+    padding: 12px 25px;             /* Tamaño cómodo */
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #007bff;      /* Azul principal */
+    border: none;
+    border-radius: 8px;             /* Bordes redondeados */
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;      /* Animación suave */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Sombra ligera */
+}
+
+/* Hover botón */
+button:hover {
+    background-color: #0b7dda;      /* Azul más intenso al pasar mouse */
+    transform: scale(1.05);         /* Crece un poco */
+    box-shadow: 0 6px 15px rgba(0,123,255,0.4); /* Sombra más intensa */
+}

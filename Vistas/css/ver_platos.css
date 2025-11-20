@@ -1,0 +1,150 @@
+/* ver_platos.css */
+
+body {
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    background-color: #f0f8ff;
+    margin: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    border: 2px solid black; 
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background-color: #2196F3;
+    color: white;
+    font-size: 1.1em;
+}
+
+table tr:nth-child(even) {
+    background-color: #e6f2ff;
+}
+
+table tr:hover {
+    background-color: #d0e7ff;
+}
+
+img {
+    border-radius: 5px;
+}
+
+a {
+    color: #2196F3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+button:hover {
+    background-color: #d32f2f;
+}
+
+form {
+    display: inline;
+}
+
+a.button-link {
+    background-color: #4CAF50;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+a.button-link:hover {
+    background-color: #45a049;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    text-decoration: none;
+    color: white;
+}
+
+.btn-editar {
+    background-color: #4CAF50; /* verde */
+}
+
+.btn-editar:hover {
+    background-color: #45a049;
+    transform: scale(1.1);
+}
+
+.btn-eliminar {
+    background-color: #f44336; /* rojo */
+}
+
+.btn-eliminar:hover {
+    background-color: #da190b;
+    transform: scale(1.1);
+}
+
+.nuevo-plato {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn-agregar {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2196F3; /* azul */
+    color: white;
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-agregar:hover {
+    background-color: #0b7dda;
+    transform: scale(1.1);
+}
+
+
+

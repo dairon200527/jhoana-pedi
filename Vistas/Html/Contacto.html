@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montaga&family=Permanent+Marker&family=Rock+Salt&display=swap');
+ 
+  
+    body {
+      background-image: url("/Img/contactof.jpg"), url("/Img/contactof2.jpg");
+      background-repeat: no-repeat, no-repeat;
+      background-position: left top, right top;
+      background-size: 50% 100%, 50% 100%;
+      background-attachment: fixed;
+    }
+
+    .container {
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal {
+      z-index: 1055;
+    }
+
+    .modal-backdrop.show {
+      z-index: 1050;
+    }
+
+    .modal-content {
+      z-index: 1060;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+    
+    <!-- Logo + Nombre del restaurante -->
+    <div class="d-flex align-items-center gap-3">
+      <a class="navbar-brand" href="#">
+        <img src="../Img/Logo_Restaurante_Circular_Blanco_y_Negro-removebg-preview.png" alt="Logo Restaurante" style="width:70px;" class="rounded-pill">
+      </a>
+      <span class="fw-bold fs-3 text-white" style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px;">Delicia Urbana </span>
+    </div>
+
+    <!-- Botón para pantallas pequeñas -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú -->
+    <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item">
+          <a class="nav-link active" href="./Inicio.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="./Menu.html">Menú</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="./Nosotros.html">Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="./Contacto.html">Contacto</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="./reserva.html">Reserva</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="./Domicilio.html">Domicilio</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+  <!-- Formulario -->
+  <div class="container mt-5 p-5 text-white">
+    <h2 class="text-center">¡Contáctanos!</h2>
+    <div class="mb-3">
+      <input type="text" class="form-control" id="nombres" placeholder="Nombres y Apellidos" required>
+    </div>
+    <div class="mb-3 d-flex gap-3">
+      <input type="email" class="form-control" id="email" placeholder="Email" required>
+      <input type="tel" class="form-control" id="number" placeholder="Teléfono" required>
+    </div>
+    <div class="mb-3">
+      <textarea class="form-control" rows="5" id="comment" placeholder="Motivo" required></textarea>
+      <p class="text-white">La base legal para el tratamiento de los datos personales es el consentimiento explícito del Usuario para su tratamiento en uno o varios fines específicos.</p>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="privacy-policy" required>
+        <label class="form-check-label" for="privacy-policy">Aceptar la política de privacidad</label>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#myModal">Enviar</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="myModalLabel">Solicitud de contacto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <i class="bi bi-check-circle-fill text-success fs-1"></i>
+          <p class="mt-3">¡Tu mensaje ha sido enviado correctamente!</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/reserva.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+          
+          <!-- Logo + Nombre del restaurante -->
+          <div class="d-flex align-items-center gap-3">
+            <a class="navbar-brand" href="#">
+              <img src="../Img/Logo_Restaurante_Circular_Blanco_y_Negro-removebg-preview.png" alt="Logo Restaurante" style="width:70px;" class="rounded-pill">
+            </a>
+            <span class="fw-bold fs-3 text-white" style="font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px;">Delicia Urbana</span>
+          </div>
+      
+          <!-- Botón para pantallas pequeñas -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+      
+          <!-- Menú -->
+          <div class="collapse navbar-collapse justify-content-end" id="menuNav">
+            <ul class="navbar-nav gap-3">
+              <li class="nav-item">
+                <a class="nav-link active" href="/Inicio.html">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="./Menu.html">Menú</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="./Nosotros.html">Nosotros</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="./Contacto.html">Contacto</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="./reserva.html">Reserva</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="./Domicilio.html">Domicilio</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montaga&family=Permanent+Marker&family=Rock+Salt&display=swap');
+
+
+        body {
+          background-image: url('/Img/reservaf.jpg');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-attachment: fixed; /* Si quieres efecto parallax */
+        }
+      
+        .container {
+          background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco transparente */
+          padding: 30px;
+          border-radius: 15px;
+          margin-top: 30px;
+        }
+      </style>
+
+    <div class="container mt-3">
+        <h2>Reserva de Mesa</h2>
+        <!-- Barra de progreso -->
+        <div class="progress mb-4">
+            <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+        </div>
+    
+        <!-- Paso 1: Número de personas -->
+        <div id="step-1" class="step">
+            <h3>Seleccione el número de personas</h3>
+            <input type="number" id="num-personas" class="form-control mb-3" min="1" placeholder="Número de personas" />
+            <button id="btn-next" class="btn btn-primary" onclick="nextStep(currentStep)">Siguiente</button>
+            <button id="btn-back" class="btn btn-primary" onclick="previousStep()">Atrás</button>
+        </div>
+    
+        <!-- Paso 2: Fecha de reserva -->
+        <div id="step-2" class="step" style="display:none;">
+            <h3>Seleccione la fecha</h3>
+            <input type="date" id="dia-reserva" class="form-control mb-3" />
+            <button id="btn-next" class="btn btn-primary" onclick="nextStep(currentStep)">Siguiente</button>
+            <button id="btn-back" class="btn btn-primary" onclick="previousStep()">Atrás</button>
+
+        </div>
+    
+        <!-- Paso 3: Hora de reserva -->
+        <div id="step-3" class="step" style="display:none;">
+            <h3>Seleccione la hora</h3>
+            <input type="time" id="hora-reserva" class="form-control mb-3" />
+            <button id="btn-next" class="btn btn-primary" onclick="nextStep(currentStep)">Siguiente</button>
+            <button id="btn-back" class="btn btn-primary" onclick="previousStep()">Atrás</button>
+
+        </div>
+        <div id="step-4" class="step " style="display: none; " >
+            <h3>Detalles de la reserva</h3>
+            <input type="text" id="nombre"class="form-control mb-4"placeholder="Nombre">
+            <input type="text" id="apellido"class="form-control mb-4" placeholder="Apellido">
+            <input type="number" id="telefono" class="form-control mb-4" placeholder="Telefono">
+            <input type="text" id="email" class="form-control mb-4" placeholder="Email">
+            <input type="text" id="comentarios" class="form-control mb-4"placeholder="comentarios">
+            <label for="text" class="form-select mb-4" >Observaciones de la reserva</label>
+                <select multiple class="form-select" id="sel2" name="sellist2">
+                   <option>Cumpleaños</option>
+                   <option>Aniversario</option>
+                   <option>Boda</option>
+                   <option>Grado</option>
+                   <option>Pedida de mano</option>
+                </select>
+            <button class="btn btn-primary w-100" onclick="nextStep(4)">Siguiente</button>
+                
+        </div>
+
+        <!-- Paso 4: Resumen de la reserva -->
+        <div id="step-5" class="step" style="display:none;">
+            <h3>Resumen de la reserva</h3>
+            <p>Número de personas: <span id="resumen-personas"></span></p>
+            <p>Día de la reserva: <span id="resumen-dia"></span></p>
+            <p>Hora de la reserva: <span id="resumen-hora"></span></p>
+            <p>Nombre: <span id="resumen-nombre"></span></p>
+            <p>Apellido: <span id="resumen-apellido"></span></p>
+            <p>Teléfono: <span id="resumen-telefono"></span></p>
+            <p>Email: <span id="resumen-email"></span></p>
+            <p>Comentarios: <span id="resumen-comentarios"></span></p>
+        
+            <!--<button class="btn btn-success w-100" onclick="submitReservation()">Reservar</button>-->
+            <button id="btn-next" class="btn btn-primary" onclick="nextStep(currentStep)">Siguiente</button>
+
+        </div>
+    </div>    
+</body>
+</html>
